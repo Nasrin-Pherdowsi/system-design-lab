@@ -118,8 +118,8 @@ Change one line in [demo.py](demo.py), write down what you expect, then run it. 
 
 ## How it's done in production
 
-- **Twitter's Snowflake** (2010) generated unique 64-bit IDs without a central counter. Per its README, an ID is a 41-bit timestamp in milliseconds since a custom epoch (enough for 69 years), a 10-bit configured machine ID (up to 1,024 machines), and a 12-bit sequence number that rolls over every 4,096 IDs per machine. IDs are roughly ordered by time, which makes them sortable but, like any ordered ID, partly guessable.
-- **HTTP redirect semantics** (RFC 9110): a `301` response is "heuristically cacheable", meaning caches may store it unless told otherwise. A `302` means "the target resource resides temporarily under a different URI".
+- **Twitter's Snowflake** (2010) generated unique 64-bit IDs without a central counter. Per its README, an ID is a 41-bit timestamp in milliseconds since a custom epoch (enough for 69 years), a 10-bit configured machine ID (up to 1,024 machines), and a 12-bit sequence number, providing 4,096 sequence values per machine per millisecond. Implementations must handle sequence exhaustion before generating another ID in the same millisecond. IDs are roughly ordered by time, so they are sortable, but their timestamp component can reveal approximate generation time; they should not be used as secret access tokens.
+- **HTTP redirect semantics** (RFC 9110): a `301` response is "heuristically cacheable", meaning caches may store it unless told otherwise. A `302` means "the target resource resides temporarily under a different URI" and is not heuristically cacheable by default but can still be cached when explicit freshness directives permit it.
 
 ## Interview angle
 
@@ -150,6 +150,8 @@ Build these yourself in the chapter's code, then run `python challenges.py`. Its
 
 ## Go further
 
-- Twitter, [Snowflake (2010 release)](https://github.com/twitter-archive/snowflake/tree/snowflake-2010): the 64-bit ID layout.
-- [RFC 9110 §15.4.2](https://www.rfc-editor.org/rfc/rfc9110#section-15.4.2) and [§15.4.3](https://www.rfc-editor.org/rfc/rfc9110#section-15.4.3): `301 Moved Permanently` and `302 Found`.
+- Twitter, [Snowflake (2010 release)](https://github.com/twitter-archive/snowflake/tree/snowflake-2010): the original implementation and 64-bit ID layout.
+- [Twitter Snowflake developer announcement (October 2010)](https://groups.google.com/g/twitter-development-talk/c/ahbvo3VTIYI): explains the timestamp, machine ID, and sequence fields.
+- [RFC 9110 §15.4.2](https://www.rfc-editor.org/rfc/rfc9110#section-15.4.2) and [§15.4.3](https://www.rfc-editor.org/rfc/rfc9110#section-15.4.3): definitions of `301 Moved Permanently` and `302 Found`.
+- [RFC 9111 — HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html): rules for storing and reusing cached HTTP responses.
 - Chapter [02 · LRU Cache](../02-lru-cache/): the cache used here.
