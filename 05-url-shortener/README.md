@@ -151,7 +151,7 @@ Build these yourself in the chapter's code, then run `python challenges.py`. Its
 ## Go further
 
 - Twitter, [Snowflake (2010 release)](https://github.com/twitter-archive/snowflake/tree/snowflake-2010): the original implementation and 64-bit ID layout.
-- [Twitter Snowflake developer announcement (October 2010)](https://groups.google.com/g/twitter-development-talk/c/ahbvo3VTIYI): explains the timestamp, machine ID, and sequence fields.
+- [Twitter Snowflake developer discussion (October 2010)](https://groups.google.com/g/twitter-development-talk/c/ahbvo3VTIYI): mentions the timestamp, worker number, and sequence number in a discussion mainly about IDs in JSON.
 - [RFC 9110 §15.4.2](https://www.rfc-editor.org/rfc/rfc9110#section-15.4.2) and [§15.4.3](https://www.rfc-editor.org/rfc/rfc9110#section-15.4.3): definitions of `301 Moved Permanently` and `302 Found`.
 - [RFC 9111 — HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html): rules for storing and reusing cached HTTP responses.
 - Chapter [02 · LRU Cache](../02-lru-cache/): the cache used here.
